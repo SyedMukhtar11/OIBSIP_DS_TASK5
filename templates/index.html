@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💡 Sales Predictor</h1>
+
+        <form action="/predict" method="post">
+            <input type="number" step="any" name="tv" placeholder="TV Advertising" required>
+            <input type="number" step="any" name="radio" placeholder="Radio Advertising" required>
+            <input type="number" step="any" name="newspaper" placeholder="Newspaper Advertising" required>
+
+            <button type="submit">🔮 Predict Sales</button>
+            <div class="tips">
+                <h3>Input Recommendations</h3>
+                <ul>
+                    <li>Tv :<b>100-250</b></li>
+                    <li>Radio :<b>20-40</b></li>
+                    <li>Newspaper : <b> 20-80 </b></li>
+                </ul>
+            </div>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>📈 Predicted Sales</h2>
+            <p>{{ prediction }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
